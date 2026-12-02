@@ -4,6 +4,8 @@ const TRANSLATIONS = {
         'meta.title': 'Ryan Ferreira | Back-End',
         'meta.description': 'Portfólio de Ryan Ferreira, programador Back-End em busca do primeiro emprego na área.',
         'lang.switch': 'Mudar idioma para inglês',
+        'theme.toDark': 'Ativar tema escuro',
+        'theme.toLight': 'Ativar tema claro',
         'menu.open': 'Abrir menu',
         'menu.close': 'Fechar menu',
         'nav.home': 'Home',
@@ -46,6 +48,8 @@ const TRANSLATIONS = {
         'meta.title': 'Ryan Ferreira | Back-End Developer',
         'meta.description': 'Portfolio of Ryan Ferreira, a Back-End developer looking for his first job in the field.',
         'lang.switch': 'Switch language to Portuguese',
+        'theme.toDark': 'Switch to dark theme',
+        'theme.toLight': 'Switch to light theme',
         'menu.open': 'Open menu',
         'menu.close': 'Close menu',
         'nav.home': 'Home',
@@ -96,7 +100,7 @@ const BRAZIL_TIMEZONES = [
 
 const LANG_STORAGE_KEY = 'portfolio-lang';
 const COUNTRY_API = 'https://api.country.is/';
-const COUNTRY_API_TIMEOUT = 2500; // ms
+const COUNTRY_API_TIMEOUT = 2500;
 
 
 function readStorage(key) {
@@ -104,7 +108,7 @@ function readStorage(key) {
 }
 
 function writeStorage(key, value) {
-    try { localStorage.setItem(key, value); } catch { /* ignora */ }
+    try { localStorage.setItem(key, value); } catch {}
 }
 
 

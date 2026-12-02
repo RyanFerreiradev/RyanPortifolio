@@ -10,11 +10,28 @@
     --surface: #f6f2fc;         
     --muted: rgba(0, 0, 0, .65);
     --line: rgba(0, 0, 0, .14);
+    --header-bg: rgba(255, 255, 255, .9);
+    --track: rgba(0, 0, 0, .1);
+    --focus: var(--accent);
+    color-scheme: light;
 
     --radius: 14px;
     --header-h: 76px;
     --container: 1120px;
     --ease: .3s ease;
+}
+
+:root[data-theme="dark"] {
+    --accent-text: #b184f5;
+    --bg: #000000;
+    --text: #ffffff;
+    --surface: #0e0e12;
+    --muted: rgba(255, 255, 255, .7);
+    --line: rgba(255, 255, 255, .22);
+    --header-bg: rgba(0, 0, 0, .88);
+    --track: rgba(255, 255, 255, .14);
+    --focus: var(--accent-light);
+    color-scheme: dark;
 }
 
 *,
@@ -44,7 +61,7 @@ img { display: block; max-width: 100%; }
 button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
 
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
 
@@ -131,7 +148,7 @@ section { padding: 112px 0; }
     align-items: center;
     justify-content: space-between;
     padding: 0 max(24px, calc((100% - var(--container)) / 2));
-    background: rgba(255, 255, 255, .9);
+    background: var(--header-bg);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid transparent;
     transition: border-color var(--ease);
@@ -197,6 +214,36 @@ section { padding: 112px 0; }
     color: var(--white);
 }
 
+.theme-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    transition: var(--ease);
+}
+
+.theme-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+}
+
+.theme-btn .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
 .menu-btn {
     display: none;
     width: 40px;
@@ -261,6 +308,7 @@ section { padding: 112px 0; }
     padding: 22px 26px 26px;
     background: var(--black);
     color: var(--white);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
 }
 
@@ -311,6 +359,8 @@ section { padding: 112px 0; }
     border: 2px solid var(--text);
     border-radius: var(--radius);
 }
+
+.sobre-text .section-title { margin-bottom: 20px; }
 
 .sobre-text h3 {
     margin: 16px 0 20px;
@@ -406,7 +456,7 @@ section { padding: 112px 0; }
     margin-top: auto;
     height: 8px;
     border-radius: 999px;
-    background: rgba(0, 0, 0, .1);
+    background: var(--track);
     overflow: hidden;
 }
 
